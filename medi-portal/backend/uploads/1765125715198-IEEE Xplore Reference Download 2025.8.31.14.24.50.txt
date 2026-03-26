@@ -1,0 +1,42 @@
+1. Bollen, J., & Mao, H. ( 2011 ). Twitter mood as a stock market predictor. Computer, 44 ( 10 ), 91 - 94.
+
+2. Das, S., & Chen, M. Y. ( 2007 ). Yahoo! for Amazon: Sentiment extraction from small talk on the web. Management Science, 53 ( 9 ) 13751388.
+
+3. Goel, S., Hofman, J. M., Lahaie, S., Pennock, D. M., & Watts, D. J. ( 2012 ). Predicting consumer behavior with a Web search. Proceedings of the National Academy of Sciences, 107 ( 41 ), 17486 - 17490.
+
+4. Khadjeh Nassirtoussi, A., Aghabozorgi, S., Ying Wah, T., & Ngo, D. C. L. ( 2014 ). Text mining for market prediction: A systematic review. Expert Systems with Applications, 41 ( 16 ), 7653 - 7670.
+
+5. Li, X., Xie, H., Chen, J., & Wang, W. ( 2014 ). Financial market prediction based on user sentiment in social media. Journal of Electronic Commerce Research, 15 ( 3 ), 181 - 191.
+
+6. Prechter, R. R., Jr. ( 1978 ). The major works of R. N. Elliott. New Classics Library.
+
+7. Tumarkin, R., & Whitelaw, R. F. ( 2001 ). News or noise? Internet postings and stock prices. Financial Analysts Journal, 57 ( 3 ), 41 - 51.
+
+8. Zhang, M., Duan, W., & Bressert, D. ( 2011 ). Predicting stock market movements with social media sentiment indicators
+
+9. García, V., López, V., & de Saa, P. ( 2014 ). Stock prediction using Twitter sentiment analysis. In Proceedings of the 1st International Workshop on Ecosystem Architectures (WEA '14), 1 - 7.
+
+10. Pak, A., & Paroubek, P. ( 2010 ). Twitter as a corpus for sentiment analysis and opinion mining. In LREc, 10, 1320 - 1326.
+
+11. Saha, S., Shrivastava, M., & Kumar, S. ( 2017 ). Predicting stock prices using sentiment analysis of Twitter feeds. Procedia Computer Science, 122, 579 - 585.
+
+12. Schumaker, R. P., & Chen, H. ( 2009 ). Textual analysis of stock market prediction using breaking financial news: The AZFin text system. ACM Transactions on Information Systems (TOIS), 27 ( 2 ) 12.
+
+13. Si, Y. W., Mukherjee, A., Liu, B., Li, Q., & Li, H. ( 2013 ). Exploiting topic-based Twitter sentiment for stock prediction. In Proceedings of the 51st Annual Meeting of the Association for Computational Linguistics (Volume 2 : Short Papers), 24 - 29.
+
+14. Zhang, X., Fuehres, H., & Gloor, P. A. ( 2011 ). Predicting stock market indicators through Twitter “I hope it is not as bad as I fear”. Procedia-Social and Behavioral Sciences, 26, 55 - 62.
+
+15. Mao, H., Counts, S., & Bollen, J. ( 2013 ). Predicting financial markets: Comparing survey, news, Twitter, and search engine data. AAAI Conference on Weblogs and Social Media.
+
+16. https://github.com/Akhilesh4518/Stock-prediction
+
+17. Nagaraj, P., Nani, K., Krishna, E. T., Reddy, K. A. K., Prabhu, M. C., & Nikhil, K. ( 2023, December ). Stock Market Profit Prediction Using Machine Learning Algorithms and Visualization for Live Data. In 2023 International Conference on Data Science, Agents & Artificial Intelligence (ICDSAAI) (pp. 1 - 6 ). IEEE.
+
+18. Nagaraj, P., Muneeswaran, V., Reddy, T. D., Reddy, B. V. G., Reddy, T. G., & Suresh, P. ( 2023, January ). Automated stock price prediction using LSTM-ANN. In 2023 International Conference on Computer Communication and Informatics (ICCCI) (pp. 1 - 9 ). IEEE.
+
+19. Nagaraj, P., Reddy, H. N., Srinivas, S. L., Jaipal, M., & Nagendra, S. V. ( 2023, March ). Machine Learning-based Mobile Application for Store-to-Door using Sentimental Analysis. In 2023 International Conference on Sustainable Computing and Data Communication Systems (ICSCDS) (pp. 138 - 142 ). IEEE.
+
+20. Nagaraj, P., Muneeswaran, V., Ram, K. K., Vamsi, P., Reddy, V. V. V., & Sridhar, D. ( 2023, June ). Sentimental Analysis of Job Classification using Machine Learning Algorithms. In 2023 8th International Conference on Communication and Electronics Systems (ICCES) (pp. 1279 - 1284 ). IEEE.
+
+21. Nagaraj, P., Kumar, P. A., Babu, V. C., Yedukondalu, P., Sai, M. Y., & Sudar, K. M. ( 2023, January ). Movie Reviews Using Sentiment Analysis. In 2023 International Conference on Computer Communication and Informatics (ICCCI) (pp. 1 - 6 ). IEEE.
+
