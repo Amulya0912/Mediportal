@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // 🔗 Your current active Ngrok URL
-const NGROK_URL = "https://8d4d-34-125-63-64.ngrok-free.app";
+const NGROK_URL = "https://968a-34-21-131-69.ngrok-free.app/api/chat";
 
 const apiClient = axios.create({
     baseURL: NGROK_URL,
@@ -38,6 +38,27 @@ export const sendChatMessage = async (message, context) => {
         return response.data;
     } catch (error) {
         console.error("Chat Error:", error);
+        throw error;
+    }
+};
+
+/* =========================
+   MODIFIED PART:
+   NEW FUNCTION ADDED
+   This saves analysis result directly into MongoDB history
+   through backend route /api/save-analysis
+   No file is stored in uploads
+   ========================= */
+export const saveAnalysisToHistory = async (originalFileName, mode, result) => {
+    try {
+        const response = await apiClient.post('/api/save-analysis', {
+            originalFileName,
+            mode,
+            result
+        });
+        return response.data;
+    } catch (error) {
+        console.error("Save Analysis Error:", error);
         throw error;
     }
 };

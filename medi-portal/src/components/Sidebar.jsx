@@ -1,12 +1,15 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Upload, History } from 'lucide-react';
+// HIGHLIGHT: Added BrainCircuit icon
+import { LayoutDashboard, Upload, History, BrainCircuit } from 'lucide-react';
 
 const Sidebar = () => {
     const location = useLocation();
 
     const menuItems = [
         { path: '/', label: 'Dashboard', icon: LayoutDashboard },
+        // HIGHLIGHT: Added MedVLM entry
+        { path: '/medvlm', label: 'MedVLM AI', icon: BrainCircuit },
         { path: '/upload', label: 'Upload Documents', icon: Upload },
         { path: '/history', label: 'Patient History', icon: History },
     ];

@@ -1,11 +1,8 @@
 require('dotenv').config();
 
 const express = require('express');
-const multer = require('multer');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const path = require('path');
-const fs = require('fs');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -13,13 +10,17 @@ const PORT = process.env.PORT || 5000;
 // --- MIDDLEWARE ---
 app.use(cors());
 app.use(express.json());
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// --- CREATE UPLOADS FOLDER IF NOT EXISTS ---
-const uploadDir = path.join(__dirname, 'uploads');
-if (!fs.existsSync(uploadDir)) {
-    fs.mkdirSync(uploadDir);
-}
+/* =========================
+   MODIFIED PART 1:
+   REMOVED THESE OLD THINGS
+   - multer
+   - path
+   - fs
+   - /uploads static folder
+   - uploads folder creation
+   because you said you do NOT want to store files anymore
+   ========================= */
 
 // --- MONGODB CONNECTION ---
 mongoose
@@ -34,27 +35,20 @@ mongoose
 
 // --- MONGOOSE SCHEMAS ---
 
+/* =========================
+   MODIFIED PART 2:
+   file_path is removed as required field
+   because no physical file is being stored now
+   ========================= */
 const documentSchema = new mongoose.Schema({
-    file_name: {
+    file_name: { type: String, required: true },
+    doc_type: { type: String, default: 'Unknown' },
+    upload_date: { type: Date, default: Date.now },
+    status: { type: String, default: 'Pending' },
+    analysis_result: {
         type: String,
-        required: true,
-    },
-    file_path: {
-        type: String,
-        required: true,
-    },
-    doc_type: {
-        type: String,
-        default: 'Unknown',
-    },
-    upload_date: {
-        type: Date,
-        default: Date.now,
-    },
-    status: {
-        type: String,
-        default: 'Pending',
-    },
+        default: 'Analysis in progress...'
+    }
 });
 
 const diseaseSchema = new mongoose.Schema({
@@ -94,8 +88,7 @@ async function seedDiseases() {
             const seeds = [
                 {
                     title: 'Heart Attack',
-                    image:
-                        'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=2070',
+                    image: 'https://images.unsplash.com/photo-1628348068343-c6a848d2b6dd?auto=format&fit=crop&q=80&w=2070',
                     color: 'from-red-900',
                     symptoms: [
                         'Chest pain or discomfort (pressure/squeezing)',
@@ -108,8 +101,7 @@ async function seedDiseases() {
                 },
                 {
                     title: 'Stroke (Brain Attack)',
-                    image:
-                        'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=2070',
+                    image: 'https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=2070',
                     color: 'from-purple-900',
                     symptoms: [
                         'Sudden numbness/weakness in face, arm, or leg',
@@ -122,8 +114,7 @@ async function seedDiseases() {
                 },
                 {
                     title: 'Severe Allergic Reaction',
-                    image:
-                        'https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&q=80&w=2070',
+                    image: 'https://images.unsplash.com/photo-1584362917165-526a968579e8?auto=format&fit=crop&q=80&w=2070',
                     color: 'from-orange-800',
                     symptoms: [
                         'Swollen tongue, lips, or throat',
@@ -144,13 +135,25 @@ async function seedDiseases() {
     }
 }
 
-// --- MULTER CONFIG ---
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => cb(null, 'uploads/'),
-    filename: (req, file, cb) => cb(null, Date.now() + '-' + file.originalname),
-});
-
-const upload = multer({ storage });
+/* =========================
+   MODIFIED PART 3:
+   NEW HELPER FUNCTION
+   converts analysis mode into document type
+   ========================= */
+function getDocTypeFromMode(mode) {
+    switch ((mode || '').toUpperCase()) {
+        case 'XRAY':
+            return 'Medical Imaging';
+        case 'REPORT':
+            return 'Lab Report';
+        case 'SKIN':
+            return 'Skin Lesion';
+        case 'AUTO':
+            return 'Auto Analysis';
+        default:
+            return 'Unknown';
+    }
+}
 
 // --- API ROUTES ---
 
@@ -162,38 +165,55 @@ app.get('/api/status', (req, res) => {
     });
 });
 
-// 2. Process Documents (POST)
-app.post('/api/process', upload.array('documents'), async (req, res) => {
+/* =========================
+   MODIFIED PART 4:
+   OLD /api/process upload route removed from active usage
+   because it depended on multer + uploads folder
+
+   If you want, you can delete this completely.
+   I am keeping a disabled info route so frontend won't be confused
+   if something still calls /api/process by mistake.
+   ========================= */
+app.post('/api/process', async (req, res) => {
+    return res.status(400).json({
+        success: false,
+        message: 'File upload storage is disabled. Use /api/save-analysis instead.'
+    });
+});
+
+/* =========================
+   MODIFIED PART 5:
+   NEW ROUTE
+   saves analysis result directly into MongoDB
+   no file is stored physically
+   ========================= */
+app.post('/api/save-analysis', async (req, res) => {
     try {
-        const files = req.files;
-        let types = req.body.types;
+        const { originalFileName, mode, result } = req.body;
 
-        if (!types) types = [];
-        if (!Array.isArray(types)) types = [types];
-
-        if (!files || files.length === 0) {
-            return res.status(400).json({ message: 'No files uploaded.' });
+        if (!originalFileName || !result) {
+            return res.status(400).json({
+                success: false,
+                message: 'originalFileName and result are required.'
+            });
         }
 
-        const docsToSave = files.map((file, index) => {
-            const docType = index < types.length ? types[index] : 'Unknown';
+        const detectedMode = result.mode_detected || mode || 'Unknown';
 
-            return {
-                file_name: file.filename,
-                file_path: file.path,
-                doc_type: docType,
-                status: 'Analyzed',
-            };
+        const newDocument = await Document.create({
+            file_name: originalFileName,
+            doc_type: getDocTypeFromMode(detectedMode),
+            status: 'Analyzed',
+            analysis_result: JSON.stringify(result)
         });
-
-        await Document.insertMany(docsToSave);
 
         res.json({
             success: true,
-            message: 'Files uploaded successfully!',
+            message: 'Analysis saved to patient history successfully.',
+            document: newDocument
         });
     } catch (error) {
-        console.error('Error uploading files:', error.message);
+        console.error('Error saving analysis:', error.message);
         res.status(500).json({
             success: false,
             error: error.message,
@@ -211,6 +231,33 @@ app.get('/api/documents', async (req, res) => {
         res.status(500).json({
             success: false,
             error: error.message,
+        });
+    }
+});
+
+/* =========================
+   MODIFIED PART 6:
+   NEW ROUTE TO GET ONE DOCUMENT BY ID
+   useful for View/Details in history page
+   since we are no longer opening /uploads/fileName
+   ========================= */
+app.get('/api/documents/:id', async (req, res) => {
+    try {
+        const document = await Document.findById(req.params.id);
+
+        if (!document) {
+            return res.status(404).json({
+                success: false,
+                message: 'Document not found'
+            });
+        }
+
+        res.json(document);
+    } catch (error) {
+        console.error('Error fetching document details:', error.message);
+        res.status(500).json({
+            success: false,
+            error: error.message
         });
     }
 });
